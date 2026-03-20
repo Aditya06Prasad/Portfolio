@@ -134,14 +134,15 @@ const HeroSection = () => (
         transition={{ duration: 0.7, delay: 0.2 }}
         className="flex items-center justify-center order-1 md:order-2"
       >
-        <div className="relative w-full max-w-md h-[70vh]">
+        {/* 🔥 FIXED IMAGE CONTAINER */}
+        <div className="relative w-full max-w-[420px] aspect-[4/5]">
 
           {/* Image Box */}
           <div className="w-full h-full p-1 overflow-hidden gradient-border glass-strong rounded-3xl">
             <img
               src={heroImg}
               alt="Aditya Prasad"
-              className="object-cover w-full h-full rounded-2xl"
+              className="object-cover object-center w-full h-full rounded-2xl"
             />
           </div>
 
