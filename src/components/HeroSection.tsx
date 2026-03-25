@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, ChevronRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, ChevronRight, Github, Linkedin, Mail, Download } from "lucide-react";
 
 import heroImg from "@/assets/profile.jpg";
 
@@ -110,8 +110,8 @@ const HeroSection = () => (
           </a>
         </div>
 
-        {/* Social Icons */}
-        <div className="flex gap-3">
+        {/* Social Icons + Resume Button */}
+        <div className="flex items-center gap-4">
           {socialLinks.map(({ icon: Icon, href, label }) => (
             <a
               key={label}
@@ -124,6 +124,16 @@ const HeroSection = () => (
               <Icon size={20} />
             </a>
           ))}
+
+          {/* Resume Download Button */}
+          <a
+            href="/AdityaFinalCV.pdf"
+            download
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-gradient-to-r from-primary to-accent text-primary-foreground font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/25"
+          >
+            <Download size={18} />
+            My Resume
+          </a>
         </div>
       </motion.div>
 
@@ -134,10 +144,8 @@ const HeroSection = () => (
         transition={{ duration: 0.7, delay: 0.2 }}
         className="flex items-center justify-center order-1 md:order-2"
       >
-        {/* 🔥 FIXED IMAGE CONTAINER */}
         <div className="relative w-full max-w-[420px] aspect-[4/5]">
 
-          {/* Image Box */}
           <div className="w-full h-full p-1 overflow-hidden gradient-border glass-strong rounded-3xl">
             <img
               src={heroImg}
@@ -146,7 +154,6 @@ const HeroSection = () => (
             />
           </div>
 
-          {/* Floating Effects */}
           <div className="absolute w-20 h-20 rounded-full -right-4 -bottom-4 bg-primary/20 blur-sm animate-float" />
           <div
             className="absolute rounded-full -top-4 -left-4 h-14 w-14 bg-accent/15 blur-sm animate-float"
@@ -163,4 +170,3 @@ const HeroSection = () => (
 );
 
 export default HeroSection;
-
